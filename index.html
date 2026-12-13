@@ -51,8 +51,14 @@ nav .btn{background:var(--cream);color:var(--p);opacity:1;margin-left:8px;min-he
 <style>
 .hero{background-color:var(--p);color:var(--cream);position:relative;overflow:hidden}
 .hero>.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px;min-height:min(86vh,760px);padding-top:56px;padding-bottom:64px}
-.hero h1{font-size:clamp(40px,6.2vw,76px);letter-spacing:-.02em;max-width:12ch}
-.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin-top:22px;color:rgb(252 250 241/.82)}
+.hero h1{font-size:clamp(36px,5vw,62px);font-weight:700;line-height:1.18;letter-spacing:-.01em;word-spacing:.04em;max-width:13ch;text-wrap:balance}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*80ms + 100ms)}
+.hero h1 .yr{position:relative;color:var(--lilac)}
+.hero h1 .yr::after{content:"";position:absolute;left:0;right:.3em;bottom:-.04em;height:.07em;border-radius:99px;background:var(--lilac);transform:scaleX(0);transform-origin:left;animation:line .8s 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}@keyframes line{to{transform:scaleX(1)}}
+.hero .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;margin-top:30px;line-height:1.75;color:rgb(252 250 241/.78);opacity:0;animation:rise .8s .7s ease forwards;transform:translateY(10px)}
+.hero .lead strong{font-family:Outfit,sans-serif;font-weight:600;color:var(--cream)}
+@media(prefers-reduced-motion:reduce){.hero h1 .w,.hero .lead{animation:none;opacity:1;transform:none}.hero h1 .yr::after{animation:none;transform:none}}
 .tag{display:inline-flex;align-items:center;gap:10px;font:500 15px Outfit,sans-serif;color:var(--lilac);margin-bottom:22px}
 .tag svg{width:18px;height:18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -71,8 +77,8 @@ nav .btn{background:var(--cream);color:var(--p);opacity:1;margin-left:8px;min-he
 <div class="wrap">
 <div>
 <div class="tag"><svg aria-hidden="true"><use href="#mark"/></svg>United by vision. Driven by growth.</div>
-<h1>Kerala, a model for the world by 2040.</h1>
-<p class="lead">AYOK &amp; AYOK builds focused projects across health, business, housing, family, food and more. Each one is designed to make Kerala the example the world looks to in its sector.</p>
+<h1 aria-label="Kerala, a model for the world by 2040."><span aria-hidden="true"><span class="w" style="--i:0">Kerala,</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">model</span> <span class="w" style="--i:3">for</span> <span class="w" style="--i:4">the</span> <span class="w" style="--i:5">world</span> <span class="w" style="--i:6">by</span> <span class="w yr" style="--i:7">2040.</span></span></h1>
+<p class="lead"><strong>AYOK &amp; AYOK</strong> builds focused projects across health, business, housing, family, food and more. Each one is designed to make Kerala the example the world looks to in its sector.</p>
 <div class="cta"><a class="btn a" href="#brands">Explore our brands</a><a class="btn b" href="#connect">Connect with us</a></div>
 </div>
 <div class="orb" aria-hidden="true"><div class="rays"></div><div class="ring"></div><div class="ring r2"></div><svg><use href="#mark"/></svg></div>
